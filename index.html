@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Илм — Фурӯғи маърифат</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🔬 ИЛМ
+    </div>
+
+    <nav>
+
+        <button onclick="showPage('home')">
+            🏠 Асосӣ
+        </button>
+
+        <button onclick="showPage('lessons')">
+            📚 Омӯзиш
+        </button>
+
+        <button onclick="showPage('quiz')">
+            🧠 Тестҳо
+        </button>
+
+        <button onclick="showPage('dictionary')">
+            📖 Луғат
+        </button>
+
+        <button onclick="showPage('tajai')">
+            🤖 TAJ AI
+        </button>
+
+        <button onclick="speakPage()">
+            🔊
+        </button>
+
+        <button onclick="toggleDark()">
+            🌙
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     АСОСӢ
+========================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="heroText">
+
+            <small>
+                ИЛМ • ДОНИШ • МАЪРИФАТ
+            </small>
+
+            <h1>
+                Илм — Фурӯғи
+                <span>маърифат</span>
+            </h1>
+
+            <p>
+                Омӯз, донишатро санҷ ва
+                барои муваффақият қадам гузор.
+            </p>
+
+            <button
+                class="mainBtn"
+                onclick="showPage('quiz')">
+
+                🧠 Оғози тест
+
+            </button>
+
+            <button
+                class="secondBtn"
+                onclick="showPage('lessons')">
+
+                📚 Омӯзиш
+
+            </button>
+
+            <button
+                class="aiBtn"
+                onclick="showPage('tajai')">
+
+                🤖 TAJ AI
+                <small>Зеҳни сунъӣ</small>
+
+            </button>
+
+        </div>
+
+        <div class="bigIcon">
+            🧠
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div>
+            <b>30</b>
+            <span>Тест</span>
+        </div>
+
+        <div>
+            <b id="homeScore">0</b>
+            <span>Холи ман</span>
+        </div>
+
+        <div>
+            <b>50</b>
+            <span>Луғат</span>
+        </div>
+
+        <div>
+            <b>3</b>
+            <span>Баста</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ОМӮЗИШ
+========================= -->
+
+<section id="lessons" class="page">
+
+    <div class="title">
+
+        <small>📚 ОМӮЗИШ</small>
+
+        <h1>
+            Информатикаро омӯз
+        </h1>
+
+        <p>
+            Мавзӯъҳоро омӯз ва баъд тест супор.
+        </p>
+
+    </div>
+
+
+    <div class="lessonGrid">
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                💻
+            </div>
+
+            <h2>HTML</h2>
+
+            <p>
+                HTML барои сохтани сохтори
+                вебсаҳифа истифода мешавад.
+            </p>
+
+            <pre>&lt;h1&gt;Салом!&lt;/h1&gt;</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🎨
+            </div>
+
+            <h2>CSS</h2>
+
+            <p>
+                CSS барои зебо кардани сайт,
+                ранг ва ҷойгиршавии элементҳо
+                истифода мешавад.
+            </p>
+
+            <pre>color: blue;</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                ⚡
+            </div>
+
+            <h2>JavaScript</h2>
+
+            <p>
+                JavaScript ба сайт ҳаракат
+                ва функсияҳои интерактивӣ медиҳад.
+            </p>
+
+            <pre>alert("Салом");</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🧠
+            </div>
+
+            <h2>Алгоритм</h2>
+
+            <p>
+                Алгоритм маҷмӯи қадамҳои
+                пайдарпай барои ҳалли масъала мебошад.
+            </p>
+
+            <pre>Қадам 1 → Қадам 2 → Қадам 3</pre>
+
+        </div>
+<div class="lessonCard">
+
+            <div class="lessonIcon">
+                🌐
+            </div>
+
+            <h2>Интернет</h2>
+
+            <p>
+                Интернет шабакаи ҷаҳонии
+                компютерҳои ба ҳам пайваст мебошад.
+            </p>
+
+            <pre>Computer → Network → Internet</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🖥
+            </div>
+
+            <h2>Компютер</h2>
+
+            <p>
+                Компютер маълумотро қабул,
+                коркард ва нигоҳ медорад.
+            </p>
+
+            <pre>Input → Process → Output</pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ТЕСТ
+========================= -->
+
+<section id="quiz" class="page">
+
+    <div class="title">
+
+        <small>🧠 САНҶИШ</small>
+
+        <h1>
+            30 тест
+        </h1>
+
+        <p>
+            Ҳар ҷавоби дуруст = 10 хол
+        </p>
+
+    </div>
+
+
+    <div class="scoreBox">
+
+        🏆 Холи умумӣ:
+        <b id="totalScore">
+            0
+        </b>
+
+    </div>
+
+
+    <div class="packages">
+
+        <button
+            id="pack0"
+            onclick="startPackage(0)">
+
+            🟢
+            <b>Бастаи 1</b>
+
+            <small>
+                Тестҳои 1–10
+            </small>
+
+        </button>
+
+
+        <button
+            id="pack1"
+            onclick="startPackage(1)">
+
+            🔒
+            <b>Бастаи 2</b>
+
+            <small>
+                100 хол лозим
+            </small>
+
+        </button>
+
+
+        <button
+            id="pack2"
+            onclick="startPackage(2)">
+
+            🔒
+            <b>Бастаи 3</b>
+
+            <small>
+                100 хол лозим
+            </small>
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="quizCard"
+        class="quizCard"
+        style="display:none;">
+
+        <div class="quizTop">
+
+            <span id="questionNumber">
+                Савол 1 аз 10
+            </span>
+
+            <span>
+                ⭐
+                <b id="packageScore">
+                    0
+                </b>
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+
+        <h2 id="question">
+            Савол
+        </h2>
+
+
+        <div id="answers"></div>
+
+
+        <div id="quizMessage"></div>
+
+
+        <button
+            id="continueBtn"
+            class="mainBtn continue"
+            onclick="nextQuestion()"
+            style="display:none;">
+
+            ➡️ Давом додан
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     НАТИҶА
+========================= -->
+
+<section id="result" class="page">
+
+    <div class="result">
+
+        <div class="resultIcon">
+            🏆
+        </div>
+
+        <h1>
+            Офарин!
+        </h1>
+
+        <p>
+            Бастаи тест ба анҷом расид.
+        </p>
+
+        <h2>
+
+            Холи ту:
+            <span id="finalScore">
+                0
+            </span>
+
+        </h2>
+
+        <button
+            class="mainBtn"
+            onclick="showPage('quiz')">
+
+            🧠 Бозгашт ба тестҳо
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ЛУҒАТ
+========================= -->
+
+<section id="dictionary" class="page">
+
+    <div class="title">
+
+        <small>
+            📖 ENGLISH — ТОҶИКӢ
+        </small>
+
+        <h1>
+            50 калима
+        </h1>
+
+        <p>
+            Калимаро ҷустуҷӯ кун.
+        </p>
+
+    </div>
+
+
+    <input
+        id="searchWord"
+        class="search"
+        type="text"
+        placeholder="🔎 Ҷустуҷӯ..."
+    >
+
+
+    <div
+        id="dictionaryList"
+        class="dictionary">
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TAJ AI
+========================= -->
+
+<section id="tajai" class="page">
+
+    <div class="title">
+
+        <small>
+            🤖 ЗЕҲНИ СУНЪӢ
+        </small>
+
+        <h1>
+            TAJ AI
+        </h1>
+
+        <p>
+            Зеҳни сунъии тоҷикӣ
+        </p>
+
+    </div>
+
+
+    <div class="aiContainer">
+<div
+            id="chatMessages"
+            class="chatMessages">
+
+            <div class="aiMessage">
+
+                🤖 Салом! Ман TAJ AI ҳастам.
+                Саволатро навис.
+
+            </div>
+
+        </div>
+
+
+        <form
+            id="tajAiForm"
+            class="chatForm">
+
+            <input
+                id="tajAiInput"
+                type="text"
+                placeholder="Паёматро навис..."
+                autocomplete="off"
+            >
+
+            <button
+                type="submit">
+
+                ➤
+
+            </button>
+
+        </form>
+
+
+        <button
+            class="voiceBtn"
+            onclick="speakLastAI()">
+
+            🔊 Ҷавоби охиринро гӯш кун
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        🔬 Илм — Фурӯғи маърифат
+    </h2>
+
+    <p>
+        Омӯз • Санҷ • Пешравӣ кун
+    </p>
+
+    <small>
+        © 2026
+    </small>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
