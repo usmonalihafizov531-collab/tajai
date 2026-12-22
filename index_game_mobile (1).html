@@ -1,0 +1,3707 @@
+<!DOCTYPE html>
+<html lang="tg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TAJAI — платформаи омӯзишӣ барои дониш, информатика, тестҳо ва зеҳни сунъӣ.">
+    <meta name="theme-color" content="#29356f">
+
+    <title>Илм — Фурӯғи маърифат</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    font-family:
+        Arial,
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef4ff,
+            #ffffff
+        );
+
+    color: #172033;
+
+    min-height: 100vh;
+
+    transition:
+        0.3s;
+}
+
+
+header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 5%;
+
+    background:
+        rgba(255,255,255,0.92);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 5px 25px
+        rgba(0,0,0,0.08);
+
+}
+
+
+.logo {
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+}
+
+
+nav {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+}
+
+
+nav button {
+
+    border: none;
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+    background: #eef3ff;
+
+    color: #172033;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+
+}
+
+
+nav button:hover {
+
+    transform:
+        translateY(-2px);
+
+    background: #dce7ff;
+
+}
+
+
+.page {
+
+    display: none;
+
+    min-height: 80vh;
+
+    padding: 60px 5%;
+
+}
+
+
+.page.active {
+
+    display: block;
+
+}
+
+
+.hero {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+}
+
+
+.heroText {
+
+    max-width: 650px;
+
+}
+
+
+.heroText small,
+.title small {
+
+    font-weight: bold;
+
+    color: #356cff;
+
+}
+
+
+.hero h1 {
+
+    font-size:
+        clamp(42px, 7vw, 80px);
+
+    line-height: 1.05;
+
+    margin: 20px 0;
+
+}
+
+
+.hero h1 span {
+
+    color: #356cff;
+
+}
+
+
+.hero p {
+
+    font-size: 20px;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+
+.bigIcon {
+
+    font-size:
+        clamp(100px, 20vw, 220px);
+
+    filter:
+        drop-shadow(
+            0 20px 30px
+            rgba(0,0,0,0.15)
+        );
+
+}
+
+
+.mainBtn,
+.secondBtn,
+.aiBtn {
+
+    border: none;
+
+    padding: 14px 22px;
+
+    margin: 6px;
+
+    border-radius: 14px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.mainBtn {
+
+    background: #356cff;
+
+    color: white;
+
+}
+
+
+.secondBtn {
+
+    background: #e7edff;
+
+    color: #2446a8;
+
+}
+
+
+.aiBtn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #713cff,
+            #2d8cff
+        );
+
+    color: white;
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+}
+
+
+.aiBtn small {
+
+    opacity: 0.8;
+
+}
+
+
+.mainBtn:hover,
+.secondBtn:hover,
+.aiBtn:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.stats {
+
+    max-width: 1100px;
+
+    margin: 30px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.stats div {
+
+    background:
+        white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,0.07);
+
+}
+
+
+.stats b {
+
+    display: block;
+
+    font-size: 30px;
+
+    color: #356cff;
+
+}
+
+
+.stats span {
+
+    color: #68738a;
+
+}
+
+
+.title {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+}
+
+
+.title h1 {
+
+    font-size: 42px;
+
+    margin: 12px 0;
+
+}
+
+
+.title p {
+
+    color: #68738a;
+
+}
+
+
+.lessonGrid {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.lessonCard {
+
+    background:
+        white;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,0.07);
+
+    transition: 0.2s;
+
+}
+
+
+.lessonCard:hover {
+
+    transform:
+        translateY(-5px);
+
+}
+
+
+.lessonIcon {
+
+    font-size: 45px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.lessonCard h2 {
+
+    margin-bottom: 10px;
+
+}
+
+
+.lessonCard p {
+
+    line-height: 1.7;
+
+    color: #596579;
+
+}
+
+
+pre {
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+}
+
+
+.scoreBox {
+
+    max-width: 600px;
+
+    margin: 20px auto;
+
+    padding: 18px;
+
+    background: white;
+border-radius: 15px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,0.06);
+
+}
+
+
+.scoreBox b {
+
+    color: #356cff;
+
+}
+
+
+.packages {
+
+    max-width: 900px;
+
+    margin: 30px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.packages button {
+
+    border: none;
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,0.08);
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-size: 18px;
+
+}
+
+
+.packages button small {
+
+    color: #68738a;
+
+}
+
+
+.packages button:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.packages .unlocked {
+
+    border:
+        2px solid #356cff;
+
+}
+
+
+.quizCard {
+
+    max-width: 800px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.08);
+
+}
+
+
+.quizTop {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+
+}
+
+
+.progress {
+
+    width: 100%;
+
+    height: 10px;
+
+    background: #e5e9f2;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 30px;
+
+}
+
+
+#progressBar {
+
+    height: 100%;
+
+    width: 0;
+
+    background: #356cff;
+
+    transition: 0.3s;
+
+}
+
+
+#question {
+
+    margin-bottom: 25px;
+
+    line-height: 1.5;
+
+}
+
+
+#answers {
+
+    display: grid;
+
+    gap: 12px;
+
+}
+
+
+.answer {
+
+    border:
+        2px solid #e5e9f2;
+
+    background: white;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+
+}
+
+
+.answer:hover {
+
+    border-color: #356cff;
+
+}
+
+
+.answer.correct {
+
+    background: #dcfce7;
+
+    border-color: #22c55e;
+
+}
+
+
+.answer.wrong {
+
+    background: #fee2e2;
+
+    border-color: #ef4444;
+
+}
+
+
+.answer:disabled {
+
+    cursor: default;
+
+}
+
+
+#quizMessage {
+
+    margin: 20px 0;
+
+    font-weight: bold;
+
+}
+
+
+.result {
+
+    max-width: 600px;
+
+    margin: 80px auto;
+
+    padding: 50px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.1);
+
+}
+
+
+.resultIcon {
+
+    font-size: 80px;
+
+}
+
+
+.result h1 {
+
+    margin: 15px;
+
+}
+
+
+.search {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: 20px auto;
+
+    padding: 16px;
+
+    border:
+        2px solid #dce2ee;
+
+    border-radius: 15px;
+
+    font-size: 17px;
+
+    outline: none;
+
+}
+
+
+.dictionary {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    display: grid;
+
+    gap: 10px;
+
+}
+
+
+.word {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 16px 20px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.word span {
+
+    color: #356cff;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   TAJ AI
+========================= */
+
+.aiContainer {
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+
+.chatMessages {
+
+    height: 500px;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    background:
+        #eef3ff;
+
+    border-radius: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.userMessage,
+.aiMessage {
+
+    max-width: 80%;
+
+    padding: 14px 18px;
+
+    border-radius: 18px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+}
+
+
+.userMessage {
+
+    align-self: flex-end;
+
+    background: #356cff;
+
+    color: white;
+
+    border-bottom-right-radius: 5px;
+
+}
+
+
+.aiMessage {
+
+    align-self: flex-start;
+
+    background: white;
+
+    color: #172033;
+
+    border-bottom-left-radius: 5px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,0.06);
+
+}
+
+
+.chatForm {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+
+.chatForm input {
+
+    flex: 1;
+
+    padding: 16px;
+
+    border:
+        2px solid #dce2ee;
+
+    border-radius: 15px;
+
+    outline: none;
+
+    font-size: 16px;
+
+}
+
+
+.chatForm button {
+
+    width: 60px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: #356cff;
+color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+}
+
+
+.voiceBtn {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #e7edff;
+
+    color: #2446a8;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+footer {
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    background: #111827;
+
+    color: white;
+
+}
+
+
+footer p {
+
+    margin: 10px;
+
+    opacity: 0.8;
+
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark {
+
+    background:
+        #0b1020;
+
+    color: #f3f4f6;
+
+}
+
+
+body.dark header {
+
+    background:
+        rgba(15,23,42,0.95);
+
+}
+
+
+body.dark nav button {
+
+    background: #1e293b;
+
+    color: white;
+
+}
+
+
+body.dark .lessonCard,
+body.dark .stats div,
+body.dark .quizCard,
+body.dark .result,
+body.dark .scoreBox,
+body.dark .packages button,
+body.dark .word {
+
+    background: #172033;
+
+    color: white;
+
+}
+
+
+body.dark .lessonCard p,
+body.dark .title p {
+
+    color: #b8c2d6;
+
+}
+
+
+body.dark .answer {
+
+    background: #172033;
+
+    color: white;
+
+    border-color: #334155;
+
+}
+
+
+body.dark .chatMessages {
+
+    background: #111827;
+
+}
+
+
+body.dark .aiMessage {
+
+    background: #1e293b;
+
+    color: white;
+
+}
+
+
+body.dark .chatForm input,
+body.dark .search {
+
+    background: #172033;
+
+    color: white;
+
+    border-color: #334155;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+    header {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+
+    nav {
+
+        width: 100%;
+
+    }
+
+
+    nav button {
+
+        font-size: 13px;
+
+        padding: 8px 10px;
+
+    }
+
+
+    .hero {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        justify-content: center;
+
+    }
+
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .lessonGrid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .packages {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .title h1 {
+
+        font-size: 32px;
+
+    }
+
+
+    .quizCard {
+
+        padding: 20px;
+
+    }
+
+
+    .chatMessages {
+
+        height: 400px;
+
+    }
+
+
+    .userMessage,
+    .aiMessage {
+
+        max-width: 90%;
+
+    }
+
+}
+
+
+/* ===== Бақайдгирӣ ва воридшавӣ ===== */
+.auth-gate {
+    position: fixed; inset: 0; z-index: 99999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: linear-gradient(135deg,#eaf1ff,#f9fbff);
+}
+.auth-card {
+    width: min(100%, 440px); background: #fff; color: #172033;
+    padding: 30px; border-radius: 22px; box-shadow: 0 18px 60px rgba(20,40,90,.18);
+}
+.auth-card h2 { margin: 0 0 8px; font-size: 25px; }
+.auth-card p { color: #64748b; margin-bottom: 20px; line-height: 1.5; }
+.auth-card label { display:block; font-weight:700; margin: 13px 0 6px; }
+.auth-card input { width:100%; padding:13px 14px; border:1px solid #cbd5e1; border-radius:11px; font-size:16px; }
+.auth-card button { border:0; border-radius:11px; padding:13px 16px; cursor:pointer; font-weight:700; }
+.auth-submit { width:100%; margin-top:20px; color:white; background:#315be8; }
+.auth-switch { width:100%; margin-top:10px; background:#eef3ff; color:#2447b8; }
+.auth-error { color:#b42318 !important; min-height:20px; margin:12px 0 0 !important; }
+.auth-note { font-size:12px; margin:16px 0 0 !important; }
+#accountBar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#accountBar button { background:#ffecec; color:#a32121; }
+@media (max-width:520px) { .auth-card { padding:23px; } }
+
+
+
+/* ===== TajAI modern visual refresh ===== */
+:root {
+  --brand: #5b5ce2;
+  --brand2: #16b8a6;
+  --ink: #17213b;
+  --muted: #64708a;
+  --glass: rgba(255,255,255,.82);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(91,92,226,.16), transparent 34%),
+    radial-gradient(ellipse at 88% 24%, rgba(22,184,166,.13), transparent 30%),
+    linear-gradient(145deg,#f5f7ff 0%,#eef8fb 52%,#fbfcff 100%);
+}
+header {
+  padding: 13px clamp(16px,5vw,72px);
+  background: rgba(255,255,255,.82);
+  border-bottom: 1px solid rgba(115,130,170,.15);
+  box-shadow: 0 8px 32px rgba(34,48,90,.07);
+}
+.logo { color:#29356f; letter-spacing:1.5px; font-size:25px; }
+nav { gap:7px; }
+nav button {
+  border:1px solid rgba(91,92,226,.08);
+  background:rgba(241,244,255,.9);
+  color:#344064;
+  border-radius:999px;
+  padding:10px 15px;
+  transition:all .22s ease;
+}
+nav button:hover { color:white; background:linear-gradient(120deg,var(--brand),#7979ef); box-shadow:0 7px 18px rgba(91,92,226,.22); }
+.page { padding:clamp(38px,6vw,78px) clamp(16px,5vw,72px); }
+.hero {
+  max-width:1220px;
+  min-height:510px;
+  padding:clamp(28px,5vw,66px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:34px;
+  background:linear-gradient(118deg,rgba(255,255,255,.94),rgba(245,248,255,.78));
+  box-shadow:0 26px 70px rgba(53,68,130,.12);
+  position:relative;
+  overflow:hidden;
+}
+.hero:before {
+  content:""; position:absolute; width:340px; height:340px; right:-120px; top:-150px;
+  border-radius:50%; background:linear-gradient(135deg,rgba(91,92,226,.15),rgba(22,184,166,.16));
+}
+.heroText { position:relative; z-index:1; }
+.heroText small,.title small { color:#5b5ce2; letter-spacing:2px; }
+.hero h1 { color:#18234a; font-size:clamp(40px,6vw,72px); line-height:1.08; letter-spacing:-2px; }
+.hero h1 span { background:linear-gradient(100deg,#5556d9,#12a995); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero p { color:#65708b; max-width:570px; font-size:clamp(17px,2vw,20px); }
+.bigIcon { position:relative; z-index:1; filter:drop-shadow(0 22px 24px rgba(77,83,170,.2)); }
+.mainBtn,.secondBtn,.aiBtn { border-radius:999px; padding:14px 23px; box-shadow:0 8px 20px rgba(52,68,130,.09); }
+.mainBtn { background:linear-gradient(115deg,#5556d9,#7778f0); }
+.secondBtn { background:#e9edff; color:#454bb4; }
+.aiBtn { background:linear-gradient(120deg,#6654df,#0ea995); }
+.stats { max-width:1220px; margin:30px auto 0; gap:18px; }
+.stats div {
+  border:1px solid rgba(255,255,255,.9); border-radius:23px;
+  background:var(--glass); padding:25px 18px;
+  box-shadow:0 12px 32px rgba(42,57,110,.07);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.stats div:hover { transform:translateY(-5px); box-shadow:0 18px 38px rgba(42,57,110,.12); }
+.stats b { color:#5556d9; }
+.title h1 { color:#1e2b55; letter-spacing:-1px; }
+footer {
+  margin-top:35px; padding:42px 20px; text-align:center;
+  color:#e9edff; background:linear-gradient(115deg,#202b5b,#343a83 58%,#087e83);
+}
+footer h2 { margin-bottom:9px; }
+footer p { color:#c8d2f3; margin-bottom:12px; }
+.auth-gate { background:linear-gradient(135deg,rgba(21,29,69,.94),rgba(39,44,112,.93),rgba(5,113,116,.88)); backdrop-filter:blur(16px); }
+.auth-card { border:1px solid rgba(255,255,255,.75); border-radius:28px; box-shadow:0 30px 90px rgba(0,0,0,.25); }
+#accountBar { align-items:center; gap:8px; }
+#accountBar button { border-radius:999px; }
+@media (max-width:760px) {
+  header { align-items:flex-start; gap:12px; flex-direction:column; }
+  nav { justify-content:flex-start; width:100%; }
+  nav button { padding:9px 12px; font-size:13px; }
+  .hero { min-height:0; flex-direction:column; align-items:flex-start; gap:12px; }
+  .bigIcon { align-self:center; font-size:110px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page { padding-top:35px; }
+}
+@media (max-width:420px) {
+  .stats { gap:10px; }
+  .stats div { padding:18px 10px; }
+  .hero { padding:25px 20px; border-radius:24px; }
+}
+
+
+/* iOS-inspired premium motion layer */
+:root { --ios-blue:#5367e8; --ios-mint:#19b7a4; --ios-shadow:0 18px 55px rgba(34,48,105,.11); }
+html { scroll-behavior:smooth; }
+body { isolation:isolate; background:radial-gradient(ellipse at 12% 8%,rgba(108,126,255,.16),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(37,205,185,.12),transparent 32%),linear-gradient(145deg,#f5f7ff,#fff 48%,#eef9fb); }
+body:before, body:after { content:""; position:fixed; z-index:-1; pointer-events:none; width:290px;height:290px;border-radius:50%;filter:blur(70px);opacity:.28;animation:ambientDrift 16s ease-in-out infinite alternate; }
+body:before { top:18%;left:-150px;background:#8795ff; }
+body:after { right:-150px;bottom:8%;background:#56ddc7;animation-delay:-7s; }
+@keyframes ambientDrift { from{transform:translate3d(0,-20px,0) scale(.9)} to{transform:translate3d(70px,45px,0) scale(1.18)} }
+header { background:rgba(255,255,255,.72); backdrop-filter:blur(24px) saturate(170%); -webkit-backdrop-filter:blur(24px) saturate(170%); border-bottom:1px solid rgba(255,255,255,.8); }
+.logo { font-weight:900; letter-spacing:-.8px; background:linear-gradient(110deg,#3d4fc5,#14a995);-webkit-background-clip:text;background-clip:text;color:transparent; }
+nav button { position:relative; overflow:hidden; font-weight:650; transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s; }
+nav button:active,button:active { transform:scale(.96); }
+nav button:hover { transform:translateY(-2px); }
+.page.active { animation:pageEnter .62s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes pageEnter { from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(5px)} to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
+.hero { border-radius:38px; background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(245,248,255,.68)); backdrop-filter:blur(18px); box-shadow:0 30px 90px rgba(50,66,145,.13),inset 0 1px 0 white; animation:heroFloat 7s ease-in-out infinite; }
+@keyframes heroFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.hero:after { content:""; position:absolute; width:190px;height:190px;right:13%;bottom:-125px;border-radius:50%;border:1px solid rgba(91,92,226,.13);box-shadow:0 0 0 24px rgba(91,92,226,.035),0 0 0 48px rgba(91,92,226,.025); }
+.bigIcon { animation:iconBob 4s ease-in-out infinite; }
+@keyframes iconBob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-13px) rotate(3deg)} }
+.stats div,.lessonCard,.quizCard,.dictionaryCard,.auth-card { border:1px solid rgba(255,255,255,.9); background:rgba(255,255,255,.76); backdrop-filter:blur(18px); box-shadow:var(--ios-shadow); transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s; }
+.stats div:hover,.lessonCard:hover,.quizCard:hover,.dictionaryCard:hover { transform:translateY(-8px) scale(1.015); box-shadow:0 25px 60px rgba(51,67,140,.16); border-color:rgba(111,126,255,.35); }
+button,.mainBtn,.secondBtn,.aiBtn,.auth-submit { cursor:pointer; transition:transform .22s ease,filter .22s ease,box-shadow .22s ease; }
+.mainBtn,.secondBtn,.aiBtn,.auth-submit { position:relative; overflow:hidden; }
+.mainBtn:before,.secondBtn:before,.aiBtn:before,.auth-submit:before { content:"";position:absolute;top:-80%;left:-55%;width:35%;height:260%;background:rgba(255,255,255,.28);transform:rotate(25deg);transition:left .65s ease; }
+.mainBtn:hover:before,.secondBtn:hover:before,.aiBtn:hover:before,.auth-submit:hover:before { left:130%; }
+.mainBtn:hover,.secondBtn:hover,.aiBtn:hover,.auth-submit:hover { transform:translateY(-3px);filter:saturate(1.12);box-shadow:0 14px 28px rgba(77,83,190,.2); }
+.title h1 { letter-spacing:-1.6px; }
+input,textarea,select { border-radius:16px!important; transition:border-color .2s,box-shadow .2s,background .2s; }
+input:focus,textarea:focus,select:focus { outline:none;border-color:#7885f3!important;box-shadow:0 0 0 4px rgba(91,92,226,.12)!important; }
+footer { position:relative;overflow:hidden; }
+footer:before { content:"";position:absolute;width:320px;height:320px;left:-150px;top:-210px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 60px rgba(255,255,255,.025); }
+.auth-gate { background:radial-gradient(circle at 20% 20%,rgba(123,135,255,.38),transparent 32%),radial-gradient(circle at 80% 75%,rgba(24,207,181,.25),transparent 30%),linear-gradient(135deg,#111a42,#252d70 58%,#075d68); }
+.auth-card { animation:authPop .7s cubic-bezier(.16,1,.3,1) both; }
+@keyframes authPop { from{opacity:0;transform:translateY(25px) scale(.94)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media (max-width:760px) { header{backdrop-filter:blur(20px)} nav{gap:6px} nav button{border-radius:14px} .hero{animation:none} .hero:after{right:-70px} }
+@media (prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+
+
+/* Интерфейси мобилӣ ва пешрафти бозигар */
+.gameProfile{max-width:1100px;margin:26px auto 10px;padding:24px;border-radius:24px;background:linear-gradient(135deg,#18254d,#354f9e);color:#fff;box-shadow:0 16px 38px rgba(27,48,105,.2)}
+.gameProfileHead{display:flex;align-items:center;justify-content:space-between;gap:15px}.gameProfileHead small{color:#b9c9ff;font-weight:800;letter-spacing:1px}.gameProfileHead h2{margin:7px 0;font-size:26px}.gameProfileHead p{color:#d5ddff}.rankBadge{font-size:48px;background:#ffffff20;border-radius:18px;padding:12px}
+.gameStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.gameStats div{background:#ffffff16;padding:14px;border-radius:15px;text-align:center}.gameStats b{display:block;font-size:25px}.gameStats span{font-size:13px;color:#dbe4ff}
+.xpTrack{height:12px;border-radius:20px;background:#ffffff30;overflow:hidden}.xpTrack div{height:100%;width:0;background:linear-gradient(90deg,#ffcf4a,#ff8c42);border-radius:20px;transition:width .3s}.xpCaption{font-size:13px;margin-top:8px;color:#dbe4ff}.achievementList{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.achievementList span{font-size:12px;padding:8px 11px;background:#ffffff1c;border-radius:30px}
+.mobileNav{display:none}
+@media(max-width:700px){header{padding:10px 4%;align-items:center}header nav{display:none}.page{padding:28px 4% 100px}.hero{min-height:auto;flex-direction:column;align-items:flex-start;padding:20px 0}.hero p{font-size:17px}.stats{grid-template-columns:repeat(2,1fr)}.lessonGrid{grid-template-columns:1fr}.packages{grid-template-columns:1fr}.gameProfile{padding:18px;margin:18px 0}.mobileNav{position:fixed;display:flex;z-index:2000;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);box-shadow:0 -6px 24px #17203318;justify-content:space-around;border-top:1px solid #e6eaf2}.mobileNav button,.mobileNav a{border:0;background:transparent;color:#536079;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 8px;text-decoration:none}.mobileNav button b,.mobileNav a b{font-size:20px}.mobileNav button:active,.mobileNav a:active{color:#356cff}.title h1{font-size:32px}}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- Дарвозаи бақайдгирӣ: то воридшавӣ қисми асосии сайт пинҳон аст -->
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <h2 id="authTitle">🔐 Бақайдгирӣ</h2>
+    <p id="authSubtitle">Барои истифодаи сайт аввал аккаунт созед.</p>
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <div id="nameField">
+        <label for="authName">Ному насаб</label>
+        <input id="authName" type="text" autocomplete="name" placeholder="Ному насаби шумо" required>
+      </div>
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+      <label for="authPassword">Парол</label>
+      <input id="authPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Ҳадди ақал 6 аломат" required>
+      <div id="confirmField">
+        <label for="authConfirm">Такрори парол</label>
+        <input id="authConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Паролро такрор кунед" required>
+      </div>
+      <p id="authError" class="auth-error" role="alert"></p>
+      <button class="auth-submit" id="authSubmit" type="submit">Бақайдгирӣ</button>
+    </form>
+    <button class="auth-switch" id="authSwitch" type="button" onclick="toggleAuthMode()">Аллакай аккаунт доред? Ворид шавед</button>
+    <p class="auth-note">Эзоҳ: ин бақайдгирии маҳаллӣ аст. Маълумот танҳо дар ҳамин браузер нигоҳ дошта мешавад; барои аккаунти амн ва дастрас аз дастгоҳҳои дигар мувофиқ нест.</p>
+  </div>
+</div>
+
+
+<header>
+
+    <div class="logo">
+        🔬 ИЛМ
+    </div>
+
+    <nav>
+
+        <button onclick="showPage('home')">
+            🏠 Асосӣ
+        </button>
+
+        <button onclick="showPage('lessons')">
+            📚 Омӯзиш
+        </button>
+
+        <button onclick="showPage('quiz')">
+            🧠 Тестҳо
+        </button>
+
+        <button onclick="showPage('dictionary')">
+            📖 Луғат
+        </button>
+
+        <button onclick="showPage('tajai')">
+            🤖 TAJ AI
+        </button>
+
+        <span id="accountBar" style="display:none">
+            <span id="accountName" style="font-weight:700"></span>
+            <button type="button" onclick="logoutUser()">Баромадан</button>
+        </span>
+
+        <button onclick="speakPage()">
+            🔊
+        </button>
+
+        <button onclick="toggleDark()">
+            🌙
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     АСОСӢ
+========================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="heroText">
+
+            <small>
+                ИЛМ • ДОНИШ • МАЪРИФАТ
+            </small>
+
+            <h1>
+                Илм — Фурӯғи
+                <span>маърифат</span>
+            </h1>
+
+            <p>
+                Омӯз, донишатро санҷ ва
+                барои муваффақият қадам гузор.
+            </p>
+
+            <button
+                class="mainBtn"
+                onclick="showPage('quiz')">
+
+                🧠 Оғози тест
+
+            </button>
+
+            <button
+                class="secondBtn"
+                onclick="showPage('lessons')">
+
+                📚 Омӯзиш
+
+            </button>
+
+            <button
+                class="aiBtn"
+                onclick="showPage('tajai')">
+
+                🤖 TAJ AI
+                <small>Зеҳни сунъӣ</small>
+
+            </button>
+
+        </div>
+
+        <div class="bigIcon">
+            🧠
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div>
+            <b>30</b>
+            <span>Тест</span>
+        </div>
+
+        <div>
+            <b id="homeScore">0</b>
+            <span>Холи ман</span>
+        </div>
+
+        <div>
+            <b>50</b>
+            <span>Луғат</span>
+        </div>
+
+        <div>
+            <b>3</b>
+            <span>Баста</span>
+        </div>
+
+    </div>
+
+    <div class="gameProfile" id="gameProfile">
+      <div class="gameProfileHead">
+        <div><small>АККАУНТИ МАН</small><h2 id="playerName">🎮 Шогирд</h2><p id="playerRank">Навомӯз • Сатҳи 1</p></div>
+        <div class="rankBadge" id="rankBadge">🌱</div>
+      </div>
+      <div class="gameStats">
+        <div><b id="xpValue">0</b><span>⚡ XP</span></div>
+        <div><b id="gemValue">0</b><span>💎 Ҷавоҳир</span></div>
+        <div><b id="levelValue">1</b><span>🏆 Сатҳ</span></div>
+      </div>
+      <div class="xpTrack"><div id="xpBar"></div></div>
+      <p class="xpCaption" id="xpCaption">Барои сатҳи нав 100 XP ҷамъ кун!</p>
+      <div class="achievementList" id="achievementList"><span>🔒 Аввалин қадам — баъди ҷавоби дуруст</span></div>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ОМӮЗИШ
+========================= -->
+
+<section id="lessons" class="page">
+
+    <div class="title">
+
+        <small>📚 ОМӮЗИШ</small>
+
+        <h1>
+            Информатикаро омӯз
+        </h1>
+
+        <p>
+            Мавзӯъҳоро омӯз ва баъд тест супор.
+        </p>
+
+    </div>
+
+
+    <div class="lessonGrid">
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                💻
+            </div>
+
+            <h2>HTML</h2>
+
+            <p>
+                HTML барои сохтани сохтори
+                вебсаҳифа истифода мешавад.
+            </p>
+
+            <pre>&lt;h1&gt;Салом!&lt;/h1&gt;</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🎨
+            </div>
+
+            <h2>CSS</h2>
+
+            <p>
+                CSS барои зебо кардани сайт,
+                ранг ва ҷойгиршавии элементҳо
+                истифода мешавад.
+            </p>
+
+            <pre>color: blue;</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                ⚡
+            </div>
+
+            <h2>JavaScript</h2>
+
+            <p>
+                JavaScript ба сайт ҳаракат
+                ва функсияҳои интерактивӣ медиҳад.
+            </p>
+
+            <pre>alert("Салом");</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🧠
+            </div>
+
+            <h2>Алгоритм</h2>
+
+            <p>
+                Алгоритм маҷмӯи қадамҳои
+                пайдарпай барои ҳалли масъала мебошад.
+            </p>
+
+            <pre>Қадам 1 → Қадам 2 → Қадам 3</pre>
+
+        </div>
+<div class="lessonCard">
+
+            <div class="lessonIcon">
+                🌐
+            </div>
+
+            <h2>Интернет</h2>
+
+            <p>
+                Интернет шабакаи ҷаҳонии
+                компютерҳои ба ҳам пайваст мебошад.
+            </p>
+
+            <pre>Computer → Network → Internet</pre>
+
+        </div>
+
+
+        <div class="lessonCard">
+
+            <div class="lessonIcon">
+                🖥
+            </div>
+
+            <h2>Компютер</h2>
+
+            <p>
+                Компютер маълумотро қабул,
+                коркард ва нигоҳ медорад.
+            </p>
+
+            <pre>Input → Process → Output</pre>
+
+        </div>
+
+    
+        <div class="lessonCard"><div class="lessonIcon">🔢</div><h2>Маълумот ва битҳо</h2><p>Компютер маълумотро бо битҳо нигоҳ медорад. 8 бит як байтро ташкил медиҳад. Ҳаҷми файлҳо бо байт, килобайт, мегабайт ва гигабайт чен карда мешавад.</p><pre>1 Byte = 8 Bit
+1 KB ≈ 1024 Byte</pre></div>
+        <div class="lessonCard"><div class="lessonIcon">🛡️</div><h2>Амнияти рақамӣ</h2><p>Пароли қавӣ соз: ҳарфҳои калон ва хурд, рақам ва аломат истифода бар. Паролро ба дигарон нафирист ва пайвандҳои шубҳанокро накушо.</p><pre>Пароли қавӣ ≠ 123456</pre></div>
+        <div class="lessonCard"><div class="lessonIcon">🐍</div><h2>Python</h2><p>Python забони барномасозии сода ва пуриқтидор аст. Бо print() матнро нишон медиҳем ва бо тағйирёбандаҳо маълумотро нигоҳ медорем.</p><pre>name = "Али"
+print("Салом", name)</pre></div>
+        <div class="lessonCard"><div class="lessonIcon">🗃️</div><h2>Пойгоҳи додаҳо</h2><p>Пойгоҳи додаҳо маълумотро ба тартиб нигоҳ медорад. Масалан, рӯйхати хонандагон, баҳоҳо ва фанҳо метавонанд дар ҷадвалҳо сабт шаванд.</p><pre>Хонанда | Баҳо
+Али     | 5</pre></div>
+        <div class="lessonCard"><div class="lessonIcon">🧩</div><h2>Функсияҳо</h2><p>Функсия маҷмӯи фармонҳоест, ки барои иҷрои вазифаи муайян истифода мешавад. Он кодро кӯтоҳ ва такроран истифодашаванда мекунад.</p><pre>function salom() {
+  alert("Салом!");
+}</pre></div>
+        <div class="lessonCard"><div class="lessonIcon">☁️</div><h2>Нигоҳдории абрӣ</h2><p>Нигоҳдории абрӣ имкон медиҳад файлҳоро дар интернет нигоҳ дорӣ ва аз дастгоҳҳои гуногун дастрас намоӣ. Барои ҳифз аккаунти худро муҳофизат кун.</p><pre>Дастгоҳ → Интернет → Абр</pre></div>
+</div>
+
+</section>
+
+
+<!-- =========================
+     ТЕСТ
+========================= -->
+
+<section id="quiz" class="page">
+
+    <div class="title">
+
+        <small>🧠 САНҶИШ</small>
+
+        <h1>
+            30 тест
+        </h1>
+
+        <p>
+            Ҳар ҷавоби дуруст = 10 хол
+        </p>
+
+    </div>
+
+
+    <div class="scoreBox">
+
+        🏆 Холи умумӣ:
+        <b id="totalScore">
+            0
+        </b>
+
+    </div>
+
+
+    <div class="packages">
+
+        <button
+            id="pack0"
+            onclick="startPackage(0)">
+
+            🟢
+            <b>Бастаи 1</b>
+
+            <small>
+                Тестҳои 1–10
+            </small>
+
+        </button>
+
+
+        <button
+            id="pack1"
+            onclick="startPackage(1)">
+
+            🔒
+            <b>Бастаи 2</b>
+
+            <small>
+                100 хол лозим
+            </small>
+
+        </button>
+
+
+        <button
+            id="pack2"
+            onclick="startPackage(2)">
+
+            🔒
+            <b>Бастаи 3</b>
+
+            <small>
+                100 хол лозим
+            </small>
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="quizCard"
+        class="quizCard"
+        style="display:none;">
+
+        <div class="quizTop">
+
+            <span id="questionNumber">
+                Савол 1 аз 10
+            </span>
+
+            <span>
+                ⭐
+                <b id="packageScore">
+                    0
+                </b>
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+
+        <h2 id="question">
+            Савол
+        </h2>
+
+
+        <div id="answers"></div>
+
+
+        <div id="quizMessage"></div>
+
+
+        <button
+            id="continueBtn"
+            class="mainBtn continue"
+            onclick="nextQuestion()"
+            style="display:none;">
+
+            ➡️ Давом додан
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     НАТИҶА
+========================= -->
+
+<section id="result" class="page">
+
+    <div class="result">
+
+        <div class="resultIcon">
+            🏆
+        </div>
+
+        <h1>
+            Офарин!
+        </h1>
+
+        <p>
+            Бастаи тест ба анҷом расид.
+        </p>
+
+        <h2>
+
+            Холи ту:
+            <span id="finalScore">
+                0
+            </span>
+
+        </h2>
+
+        <button
+            class="mainBtn"
+            onclick="showPage('quiz')">
+
+            🧠 Бозгашт ба тестҳо
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ЛУҒАТ
+========================= -->
+
+<section id="dictionary" class="page">
+
+    <div class="title">
+
+        <small>
+            📖 ENGLISH — ТОҶИКӢ
+        </small>
+
+        <h1>
+            50 калима
+        </h1>
+
+        <p>
+            Калимаро ҷустуҷӯ кун.
+        </p>
+
+    </div>
+
+
+    <input
+        id="searchWord"
+        class="search"
+        type="text"
+        placeholder="🔎 Ҷустуҷӯ..."
+    >
+
+
+    <div
+        id="dictionaryList"
+        class="dictionary">
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TAJ AI
+========================= -->
+
+<section id="tajai" class="page">
+
+    <div class="title">
+
+        <small>
+            🤖 ЗЕҲНИ СУНЪӢ
+        </small>
+
+        <h1>
+            TAJ AI
+        </h1>
+
+        <p>
+            Зеҳни сунъии тоҷикӣ
+        </p>
+
+    </div>
+
+
+    <div class="aiContainer">
+<div
+            id="chatMessages"
+            class="chatMessages">
+
+            <div class="aiMessage">
+
+                🤖 Салом! Ман TAJ AI ҳастам.
+                Саволатро навис.
+
+            </div>
+
+        </div>
+
+
+        <form
+            id="tajAiForm"
+            class="chatForm">
+
+            <input
+                id="tajAiInput"
+                type="text"
+                placeholder="Паёматро навис..."
+                autocomplete="off"
+            >
+
+            <button
+                type="submit">
+
+                ➤
+
+            </button>
+
+        </form>
+
+
+        <button
+            class="voiceBtn"
+            onclick="speakLastAI()">
+
+            🔊 Ҷавоби охиринро гӯш кун
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        🔬 Илм — Фурӯғи маърифат
+    </h2>
+
+    <p>
+        Омӯз • Санҷ • Пешравӣ кун
+    </p>
+
+    <small>
+        © 2026
+    </small>
+
+</footer>
+
+
+
+
+<nav class="mobileNav" aria-label="Менюи асосӣ">
+ <button onclick="showPage('home')"><b>🏠</b>Асосӣ</button>
+ <button onclick="showPage('lessons')"><b>📚</b>Дарсҳо</button>
+ <button onclick="showPage('quiz')"><b>🧠</b>Тест</button>
+ <button onclick="showPage('dictionary')"><b>📖</b>Луғат</button>
+ <button onclick="showPage('tajai')"><b>🤖</b>TAJ AI</button>
+ <a href="https://www.instagram.com/tajai.tj/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><b>📸</b>Instagram</a>
+</nav>
+
+<script>
+
+/* =========================================================
+   Бақайдгирии маҳаллӣ (localStorage)
+   ========================================================= */
+let authMode = 'register';
+
+function getLocalUsers() {
+    try { return JSON.parse(localStorage.getItem('ilmLocalUsers') || '[]'); }
+    catch (_) { return []; }
+}
+
+function setAuthMode(mode) {
+    authMode = mode;
+    const registering = mode === 'register';
+    document.getElementById('authTitle').textContent = registering ? '🔐 Бақайдгирӣ' : '👋 Воридшавӣ';
+    document.getElementById('authSubtitle').textContent = registering ? 'Барои истифодаи сайт аккаунт созед.' : 'Ба аккаунти худ ворид шавед.';
+    document.getElementById('nameField').style.display = registering ? '' : 'none';
+    document.getElementById('confirmField').style.display = registering ? '' : 'none';
+    document.getElementById('authName').required = registering;
+    document.getElementById('authConfirm').required = registering;
+    document.getElementById('authPassword').autocomplete = registering ? 'new-password' : 'current-password';
+    document.getElementById('authSubmit').textContent = registering ? 'Бақайдгирӣ' : 'Ворид шудан';
+    document.getElementById('authSwitch').textContent = registering ? 'Аллакай аккаунт доред? Ворид шавед' : 'Аккаунт надоред? Бақайдгирӣ кунед';
+    document.getElementById('authError').textContent = '';
+}
+
+function toggleAuthMode() { setAuthMode(authMode === 'register' ? 'login' : 'register'); }
+
+function handleAuth(event) {
+    event.preventDefault();
+    const name = document.getElementById('authName').value.trim();
+    const email = document.getElementById('authEmail').value.trim().toLowerCase();
+    const password = document.getElementById('authPassword').value;
+    const confirm = document.getElementById('authConfirm').value;
+    const error = document.getElementById('authError');
+    const users = getLocalUsers();
+
+    if (authMode === 'register') {
+        if (password.length < 6) { error.textContent = 'Парол бояд ҳадди ақал 6 аломат бошад.'; return; }
+        if (password !== confirm) { error.textContent = 'Паролҳо мувофиқат намекунанд.'; return; }
+        if (users.some(user => user.email === email)) { error.textContent = 'Бо ин email аллакай аккаунт вуҷуд дорад. Ворид шавед.'; return; }
+        users.push({ name, email, password, createdAt: new Date().toISOString() });
+        localStorage.setItem('ilmLocalUsers', JSON.stringify(users));
+        localStorage.setItem('ilmCurrentUser', JSON.stringify({ name, email }));
+    } else {
+        const user = users.find(item => item.email === email && item.password === password);
+        if (!user) { error.textContent = 'Email ё парол нодуруст аст.'; return; }
+        localStorage.setItem('ilmCurrentUser', JSON.stringify({ name: user.name, email: user.email }));
+    }
+    showAuthenticatedSite();
+}
+
+function showAuthenticatedSite() {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem('ilmCurrentUser') || 'null'); } catch (_) {}
+    if (!user) return;
+    document.getElementById('authGate').style.display = 'none';
+    const bar = document.getElementById('accountBar');
+    bar.style.display = 'flex';
+    document.getElementById('accountName').textContent = '👤 ' + user.name;
+    renderGameProfile();
+}
+
+function logoutUser() {
+    localStorage.removeItem('ilmCurrentUser');
+    document.getElementById('authGate').style.display = 'flex';
+    document.getElementById('accountBar').style.display = 'none';
+    document.getElementById('authForm').reset();
+    setAuthMode('login');
+}
+
+/* =========================================================
+   TAJ AI — Илм — Фурӯғи маърифат
+   OFFLINE SCRIPT
+   ========================================================= */
+
+
+/* =========================================================
+   1. 30 ТЕСТ
+   ========================================================= */
+
+const questions = [
+    { q:"HTML барои чӣ истифода мешавад?", a:["Сохтани сохтори сайт","Монтажи видео","Гӯш кардани мусиқӣ","Бозӣ"], c:0 },
+    { q:"CSS барои чӣ истифода мешавад?", a:["Сохтани акс","Зебо кардани сайт","Сабти овоз","Бозӣ"], c:1 },
+    { q:"JavaScript барои чӣ лозим аст?", a:["Интерактивӣ кардани сайт","Танҳо расм","Танҳо мусиқӣ","Танҳо видео"], c:0 },
+    { q:"CPU чист?", a:["Монитор","Клавиатура","Протсессор","Муш"], c:2 },
+    { q:"RAM чист?", a:["Принтер","Хотираи фаврӣ","Монитор","Муш"], c:1 },
+    { q:"Кадомаш браузер аст?", a:["Windows","CPU","Google Chrome","HTML"], c:2 },
+    { q:"Windows чист?", a:["Браузер","Системаи оператсионӣ","Протсессор","Клавиатура"], c:1 },
+    { q:"1 Byte чанд Bit дорад?", a:["4","16","2","8"], c:3 },
+    { q:"Python чист?", a:["Компютер","Монитор","Забони барномасозӣ","Браузер"], c:2 },
+    { q:"HTML кадом васеъшавӣ дорад?", a:[".jpg",".mp3",".exe",".html"], c:3 },
+
+    { q:"CSS кадом васеъшавӣ дорад?", a:[".html",".css",".jpg",".mp4"], c:1 },
+    { q:"JavaScript кадом васеъшавӣ дорад?", a:[".png",".txt",".js",".css"], c:2 },
+    { q:"URL чист?", a:["Вирус","Компютер","Суроғаи вебсаҳифа","Принтер"], c:2 },
+    { q:"Internet чист?", a:["Барнома","Шабакаи ҷаҳонии компютерҳо","Клавиатура","Принтер"], c:1 },
+    { q:"Keyboard чист?", a:["Муш","CPU","RAM","Клавиатура"], c:3 },
+    { q:"Mouse чист?", a:["Муш","Клавиатура","CPU","RAM"], c:0 },
+    { q:"Monitor барои чӣ истифода мешавад?", a:["Сабти овоз","Нишон додани маълумот","Сохтани сайт","Чоп кардан"], c:1 },
+    { q:"Алгоритм чист?", a:["Файл","Монитор","Қадамҳои пайдарпай барои ҳалли масъала","Бозӣ"], c:2 },
+    { q:"Кадомаш забони барномасозӣ аст?", a:["JPEG","MP3","PNG","JavaScript"], c:3 },
+    { q:"PNG чист?", a:["Формати тасвир","Забони барномасозӣ","Браузер","CPU"], c:0 },
+
+    { q:"MP3 бештар барои чӣ истифода мешавад?", a:["Тасвир","Код","Файли аудио","Сайт"], c:2 },
+    { q:"HTML чӣ маъно дорад?", a:["Home Tool Mark Language","HyperText Markup Language","High Text Machine Language","Hyper Tool Main Language"], c:1 },
+    { q:"CSS чӣ маъно дорад?", a:["Computer Style System","Code Style Software","Cascading Style Sheets","Creative System Sheet"], c:2 },
+    { q:"Кадом тег барои сарлавҳаи калон истифода мешавад?", a:["<p>","<img>","<button>","<h1>"], c:3 },
+    { q:"Кадом тег барои параграф аст?", a:["<h1>","<p>","<img>","<body>"], c:1 },
+    { q:"Кадом тег барои расм аст?", a:["<photo>","<picture>","<image>","<img>"], c:3 },
+    { q:"Кадом CSS хусусият ранги матнро иваз мекунад?", a:["font-size","margin","color","display"], c:2 },
+    { q:"Кадом CSS хусусият андозаи матнро иваз мекунад?", a:["color","font-size","margin","display"], c:1 },
+    { q:"JavaScript чӣ кор карда метавонад?", a:["Танҳо расм нигоҳ дорад","Танҳо матн","Ба пахши тугма ҷавоб диҳад","Ҳеҷ чиз"], c:2 },
+    { q:"Folder чист?", a:["Браузер","Ҷузвадон барои нигоҳ доштани файлҳо","Протсессор","Клавиатура"], c:1 }
+];
+
+
+/* =========================================================
+   2. 50 ЛУҒАТ
+   ========================================================= */
+
+const dictionary = [
+    ["Computer","Компютер"],
+    ["Website","Вебсайт"],
+    ["Keyboard","Клавиатура"],
+    ["Mouse","Муш"],
+    ["Monitor","Монитор"],
+    ["Internet","Интернет"],
+    ["Program","Барнома"],
+    ["Code","Код"],
+    ["Browser","Браузер"],
+    ["File","Файл"],
+    ["Folder","Ҷузвадон"],
+    ["Software","Нармафзор"],
+    ["Hardware","Таҷҳизот"],
+    ["Screen","Экран"],
+    ["Password","Рамз"],
+    ["Username","Номи корбар"],
+    ["Network","Шабака"],
+    ["Server","Сервер"],
+    ["Data","Маълумот"],
+    ["Database","Пойгоҳи додаҳо"],
+    ["Technology","Технология"],
+    ["Science","Илм"],
+    ["Education","Маориф"],
+    ["School","Мактаб"],
+    ["Student","Хонанда"],
+    ["Teacher","Омӯзгор"],
+    ["Book","Китоб"],
+    ["Lesson","Дарс"],
+    ["Question","Савол"],
+    ["Answer","Ҷавоб"],
+    ["Correct","Дуруст"],
+    ["Wrong","Нодуруст"],
+    ["Score","Хол"],
+    ["Test","Санҷиш"],
+    ["Knowledge","Дониш"],
+    ["Learning","Омӯзиш"],
+    ["Algorithm","Алгоритм"],
+    ["Computer Science","Информатика"],
+    ["Function","Функсия"],
+    ["Variable","Тағйирёбанда"],
+    ["Array","Массив"],
+    ["Loop","Давр"],
+    ["Button","Тугма"],
+    ["Image","Тасвир"],
+    ["Audio","Овоз"],
+    ["Video","Видео"],
+    ["Application","Замима"],
+    ["Storage","Захирагоҳ"],
+    ["Information","Иттилоот"],
+    ["Internet Browser","Браузери интернетӣ"]
+];
+
+
+/* =========================================================
+   3. ҲОЛАТИ САЙТ
+   ========================================================= */
+
+let totalScore =
+    Number(localStorage.getItem("tajTotalScore")) || 0;
+
+let unlockedPackage =
+    Number(localStorage.getItem("tajUnlockedPackage")) || 0;
+
+if (unlockedPackage < 0) {
+    unlockedPackage = 0;
+}
+
+if (unlockedPackage > 2) {
+    unlockedPackage = 2;
+}
+
+let currentPackage = 0;
+let currentQuestion = 0;
+let packageScore = 0;
+let answered = false;
+
+let lastAIAnswer =
+    "Салом! Ман TAJ AI ҳастам. Саволатро навис.";
+
+
+/* =========================================================
+   4. ГУЗАШТАН БА САҲИФАҲО
+   ========================================================= */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    const page = document.getElementById(pageId);
+
+    if (!page) return;
+
+    page.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (pageId === "dictionary") {
+        loadDictionary();
+    }
+
+    if (pageId === "quiz") {
+        updateScore();
+        updatePackages();
+    }
+}
+
+
+/* =========================================================
+   5. ХОЛ
+   ========================================================= */
+
+function updateScore() {
+
+    const total = document.getElementById("totalScore");
+    const home = document.getElementById("homeScore");
+
+    if (total) {
+        total.textContent = totalScore;
+    }
+
+    if (home) {
+        home.textContent = totalScore;
+    }
+}
+
+
+/* =========================================================
+   6. БАСТАҲО
+   ========================================================= */
+
+function updatePackages() {
+
+    const pack0 = document.getElementById("pack0");
+    const pack1 = document.getElementById("pack1");
+    const pack2 = document.getElementById("pack2");
+
+    if (pack0) {
+        pack0.innerHTML =
+            "🟢<b>Бастаи 1</b><small>Тестҳои 1–10</small>";
+    }
+
+    if (pack1) {
+
+        if (unlockedPackage >= 1) {
+            pack1.innerHTML =
+                "🟢<b>Бастаи 2</b><small>Тестҳои 11–20</small>";
+        } else {
+            pack1.innerHTML =
+                "🔒<b>Бастаи 2</b><small>100 хол лозим</small>";
+        }
+    }
+
+    if (pack2) {
+
+        if (unlockedPackage >= 2) {
+            pack2.innerHTML =
+                "🟢<b>Бастаи 3</b><small>Тестҳои 21–30</small>";
+        } else {
+            pack2.innerHTML =
+                "🔒<b>Бастаи 3</b><small>100 хол лозим</small>";
+        }
+    }
+}
+
+
+/* =========================================================
+   7. ОҒОЗИ БАСТА
+   ========================================================= */
+
+function startPackage(packageNumber) {
+
+    if (packageNumber > unlockedPackage) {
+
+        alert(
+            "🔒 Ин баста ҳоло баста аст.\n\n" +
+            "Барои кушодан 100 хол гирифтан лозим."
+        );
+
+        return;
+    }
+
+    currentPackage = packageNumber;
+
+    currentQuestion = packageNumber * 10;
+
+    packageScore = 0;
+ 
+    answered = false;
+
+    const card = document.getElementById("quizCard");
+
+    if (card) {
+        card.style.display = "block";
+    }
+
+    showPage("quiz");
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   8. НИШОН ДОДАНИ САВОЛ
+   ========================================================= */
+
+function loadQuestion() {
+
+    answered = false;
+
+    const question = questions[currentQuestion];
+
+    if (!question) {
+        finishPackage();
+        return;
+    }
+
+    const number =
+        document.getElementById("questionNumber");
+
+    const score =
+        document.getElementById("packageScore");
+
+    const questionText =
+        document.getElementById("question");
+
+    const message =
+        document.getElementById("quizMessage");
+
+    const continueBtn =
+        document.getElementById("continueBtn");
+
+    const progress =
+        document.getElementById("progressBar");
+
+    const answers =
+        document.getElementById("answers");
+
+    if (number) {
+
+        const localNumber =
+            (currentQuestion % 10) + 1;
+
+        number.textContent =
+            "Савол " +
+            localNumber +
+            " аз 10";
+    }
+
+    if (score) {
+        score.textContent = packageScore;
+    }
+
+    if (questionText) {
+        questionText.textContent = question.q;
+    }
+
+    if (message) {
+        message.textContent = "";
+    }
+
+    if (continueBtn) {
+        continueBtn.style.display = "none";
+    }
+
+    if (progress) {
+
+        const localNumber =
+            (currentQuestion % 10) + 1;
+
+        progress.style.width =
+            ((localNumber - 1) / 10 * 100) + "%";
+    }
+
+    if (!answers) return;
+
+    answers.innerHTML = "";
+
+    question.a.forEach(function(answer, index) {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent =
+            answer;
+
+        button.type = "button";
+
+        button.addEventListener(
+            "click",
+            function() {
+                checkAnswer(index, button);
+            }
+        );
+
+        answers.appendChild(button);
+    });
+}
+
+
+/* =========================================================
+   9. САНҶИШИ ҶАВОБ
+   ========================================================= */
+
+function checkAnswer(selected, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const question =
+        questions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    const message =
+        document.getElementById("quizMessage");
+
+    const continueBtn =
+        document.getElementById("continueBtn");
+
+    if (selected === question.c) {
+
+        selectedButton.classList.add("correct");
+
+        packageScore += 10;
+        totalScore += 10;
+        awardGameProgress(10);
+
+        if (message) {
+            message.textContent =
+                "✅ Дуруст! +10 хол";
+        }
+
+        localStorage.setItem(
+            "tajTotalScore",
+            totalScore
+        );
+
+        updateScore();
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        buttons[question.c].classList.add("correct");
+
+        if (message) {
+            message.textContent =
+                "❌ Нодуруст! Ҷавоби дуруст: " +
+                question.a[question.c];
+        }
+    }
+
+    const packageNumber =
+        currentPackage;
+
+    if (
+        packageScore >= 100 &&
+        packageNumber < 2 &&
+        unlockedPackage < packageNumber + 1
+    ) {
+
+        unlockedPackage =
+            packageNumber + 1;
+
+        localStorage.setItem(
+            "tajUnlockedPackage",
+            unlockedPackage
+        );
+
+        updatePackages();
+
+        if (message) {
+
+            message.textContent +=
+                " 🎉 Бастаи нав кушода шуд!";
+        }
+    }
+
+    if (continueBtn) {
+        continueBtn.style.display = "block";
+    }
+}
+
+
+/* =========================================================
+   10. САВОЛИ НАВБАТӢ
+   ========================================================= */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    const end =
+        (currentPackage + 1) * 10;
+
+    if (currentQuestion >= end) {
+
+        finishPackage();
+
+        return;
+    }
+
+    loadQuestion();
+}
+
+
+/* =========================================================
+   11. АНҶОМИ БАСТА
+   ========================================================= */
+
+function finishPackage() {
+
+    const finalScore =
+        document.getElementById("finalScore");
+
+    if (finalScore) {
+        finalScore.textContent =
+            packageScore;
+    }
+
+    const card =
+        document.getElementById("quizCard");
+
+    if (card) {
+        card.style.display = "none";
+    }
+
+    showPage("result");
+}
+
+
+/* =========================================================
+   12. ЛУҒАТ
+   ========================================================= */
+
+function loadDictionary() {
+
+    const list =
+        document.getElementById("dictionaryList");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    dictionary.forEach(function(item) {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "word";
+
+        const english =
+            document.createElement("b");
+
+        english.textContent =
+            item[0];
+
+        const tajik =
+            document.createElement("span");
+
+        tajik.textContent =
+            item[1];
+
+        div.appendChild(english);
+        div.appendChild(tajik);
+
+        list.appendChild(div);
+    });
+}
+
+
+/* =========================================================
+   13. ҶУСТУҶӮИ ЛУҒАТ
+   ========================================================= */
+
+function searchDictionary() {
+
+    const input =
+        document.getElementById("searchWord");
+
+    if (!input) return;
+
+    const search =
+        input.value.toLowerCase().trim();
+
+    document
+        .querySelectorAll(".word")
+        .forEach(function(word) {
+
+            const text =
+                word.textContent.toLowerCase();
+
+            if (text.includes(search)) {
+                word.style.display = "";
+            } else {
+                word.style.display = "none";
+            }
+        });
+}
+
+
+/* =========================================================
+   14. DARK MODE
+   ========================================================= */
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+    const dark =
+        document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "tajDarkMode",
+        dark ? "1" : "0"
+    );
+}
+
+
+/* =========================================================
+   15. ХОНДАНИ САҲИФА
+   ========================================================= */
+
+function speakPage() {
+
+    if (!("speechSynthesis" in window)) {
+
+        alert(
+            "Браузери шумо имконияти хондани овозиро надорад."
+        );
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const active =
+        document.querySelector(".page.active");
+
+    if (!active) return;
+
+    const text =
+        active.innerText;
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+    speech.lang = "tg-TJ";
+
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+/* =========================================================
+   16. ХОНДАНИ ҶАВОБИ TAJ AI
+   ========================================================= */
+
+function speakLastAI() {
+
+    if (!("speechSynthesis" in window)) {
+
+        alert(
+            "Браузери шумо имконияти овозиро надорад."
+        );
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            lastAIAnswer
+        );
+
+    speech.lang = "tg-TJ";
+
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+}
+
+
+/* =========================================================
+   17. ДОНИШНОМАИ HTML
+   ========================================================= */
+
+const htmlTags = {
+
+    html: "HTML — решаи асосии ҳуҷҷати HTML мебошад. Қисми асосии тамоми вебсаҳифа дар дохили он ҷойгир мешавад.",
+    head: "HEAD — маълумоти хизматии саҳифа, мисли title, meta ва link-ро нигоҳ медорад.",
+
+    body: "BODY — тамоми мундариҷаи намоёни вебсаҳифа дар дохили body ҷойгир мешавад.",
+
+    title: "TITLE — номи саҳифаро дар ҷадвали браузер нишон медиҳад.",
+
+    meta: "META — маълумоти иловагӣ дар бораи саҳифа, масалан кодгузорӣ ва viewport.",
+
+    link: "LINK — барои пайваст кардани файлҳои беруна, масалан CSS, истифода мешавад.",
+
+    script: "SCRIPT — барои пайваст кардан ё навиштани JavaScript истифода мешавад.",
+
+    style: "STYLE — барои навиштани CSS дар дохили HTML истифода мешавад.",
+
+    header: "HEADER — қисми болоии саҳифа ё бахш мебошад.",
+
+    nav: "NAV — барои меню ва паймоиши сайт истифода мешавад.",
+
+    main: "MAIN — мундариҷаи асосии саҳифаро муайян мекунад.",
+
+    section: "SECTION — як қисми алоҳидаи саҳифаро ташкил медиҳад.",
+
+    footer: "FOOTER — қисми поёнии саҳифа мебошад.",
+
+    div: "DIV — контейнер барои гурӯҳбандӣ ва ҷойгир кардани элементҳо.",
+
+    h1: "H1 — сарлавҳаи асосӣ ва калонтарини саҳифа.",
+
+    h2: "H2 — сарлавҳаи сатҳи дуюм.",
+
+    h3: "H3 — сарлавҳаи сатҳи сеюм.",
+
+    p: "P — барои навиштани параграф ё матн истифода мешавад.",
+
+    a: "A — барои сохтани пайванд ба саҳифа ё суроғаи дигар.",
+
+    button: "BUTTON — барои сохтани тугма ва иҷрои амал истифода мешавад.",
+
+    input: "INPUT — барои гирифтани маълумот аз корбар истифода мешавад.",
+
+    img: "IMG — барои нишон додани расм истифода мешавад.",
+
+    span: "SPAN — барои гурӯҳбандӣ ё тағйир додани қисми хурди матн истифода мешавад.",
+
+    ul: "UL — рӯйхати бе рақам месозад.",
+
+    ol: "OL — рӯйхати рақамдор месозад.",
+
+    li: "LI — як элементи рӯйхати UL ё OL мебошад.",
+
+    form: "FORM — барои ҷамъ кардани маълумоти воридкардаи корбар.",
+
+    label: "LABEL — номи ё тавсифи як input мебошад.",
+
+    table: "TABLE — барои сохтани ҷадвал.",
+
+    tr: "TR — сатри ҷадвал.",
+
+    td: "TD — ҳуҷайраи одии ҷадвал.",
+
+    th: "TH — ҳуҷайраи сарлавҳаи ҷадвал."
+};
+
+
+/* =========================================================
+   18. ДОНИШНОМАИ CSS
+   ========================================================= */
+
+const cssKnowledge = {
+
+    color: "color — ранги матнро тағйир медиҳад.",
+
+    background: "background — заминаи элементро муайян мекунад.",
+
+    "background-color":
+        "background-color — ранги заминаи элементро муайян мекунад.",
+
+    "font-size":
+        "font-size — андозаи ҳарфҳоро муайян мекунад.",
+
+    "font-family":
+        "font-family — навъи шрифтро муайян мекунад.",
+
+    "font-weight":
+        "font-weight — ғафсии матнро муайян мекунад.",
+
+    margin:
+        "margin — фосилаи берунии элементро муайян мекунад.",
+
+    padding:
+        "padding — фосилаи дохилии элементро муайян мекунад.",
+
+    width:
+        "width — паҳнои элементро муайян мекунад.",
+
+    height:
+        "height — баландии элементро муайян мекунад.",
+
+    display:
+        "display — тарзи ҷойгиршавии элементро муайян мекунад.",
+
+    position:
+        "position — тарзи ҷойгиршавии элементро муайян мекунад.",
+
+    border:
+        "border — сарҳади элементро месозад.",
+
+    "border-radius":
+        "border-radius — кунҷҳои элементро гирд мекунад.",
+
+    "text-align":
+        "text-align — ҷойгиршавии матнро муайян мекунад.",
+
+    "box-shadow":
+        "box-shadow — сояи элементро месозад.",
+
+    "z-index":
+        "z-index — тартиби қабатҳои элементҳоро муайян мекунад."
+};
+
+
+/* =========================================================
+   19. ДОНИШНОМАИ JAVASCRIPT
+   ========================================================= */
+
+const jsKnowledge = {
+
+    const:
+        "const — барои эълон кардани тағйирёбандае истифода мешавад, ки дубора таъйин намешавад.",
+
+    let:
+        "let — барои сохтани тағйирёбандаи тағйирёбанда истифода мешавад.",
+
+    var:
+        "var — усули кӯҳнатари эълон кардани тағйирёбанда дар JavaScript.",
+
+    function:
+        "function — барои сохтани функсия истифода мешавад.",
+
+    if:
+        "if — шартро месанҷад.",
+
+    else:
+        "else — вақте истифода мешавад, ки шарти if иҷро нашавад.",
+
+    for:
+        "for — барои такрор кардани амалҳо истифода мешавад.",
+
+    while:
+        "while — то дуруст будани шарт амалро такрор мекунад.",
+
+    return:
+        "return — натиҷаи функсияро бармегардонад.",
+
+    document:
+        "document — ба ҳуҷҷати HTML тавассути JavaScript дастрасӣ медиҳад.",
+
+    getElementById:
+        "getElementById — элементи HTML-ро бо ID пайдо мекунад.",
+
+    querySelector:
+        "querySelector — аввалин элементи мувофиқро пайдо мекунад.",
+
+    querySelectorAll:
+        "querySelectorAll — ҳамаи элементҳои мувофиқро пайдо мекунад.",
+
+    createElement:
+        "createElement — элементи нави HTML месозад.",
+
+    addEventListener:
+        "addEventListener — ба рӯй додани амал, мисли click, реаксия медиҳад.",
+
+    localStorage:
+        "localStorage — маълумотро дар браузер нигоҳ медорад.",
+
+    setItem:
+        "setItem — маълумотро дар localStorage сабт мекунад.",
+
+    getItem:
+        "getItem — маълумотро аз localStorage мехонад.",
+
+    classList:
+        "classList — барои илова ё хориҷ кардани class-и HTML истифода мешавад.",
+
+    textContent:
+        "textContent — матни дохили элементро тағйир медиҳад.",
+
+    innerHTML:
+        "innerHTML — HTML-и дохили элементро тағйир медиҳад."
+};
+
+
+/* =========================================================
+   20. ФУНКСИЯҲОИ ХУДИ САЙТ
+   ========================================================= */
+
+const siteFunctions = {
+
+    showPage:
+        "showPage — саҳифаи интихобшударо нишон медиҳад ва саҳифаҳои дигарро пинҳон мекунад.",
+
+    checkAnswer:
+        "checkAnswer — ҷавоби тестро месанҷад ва барои ҷавоби дуруст 10 хол медиҳад.",
+
+    nextQuestion:
+        "nextQuestion — ба саволи навбатӣ мегузарад.",
+
+    finishPackage:
+        "finishPackage — натиҷаи бастаи тестро нишон медиҳад.",
+
+    loadDictionary:
+        "loadDictionary — калимаҳои луғатро дар саҳифа нишон медиҳад.",
+
+    searchDictionary:
+        "searchDictionary — калимаҳои луғатро ҷустуҷӯ мекунад.",
+
+    toggleDark:
+        "toggleDark — ҳолати Dark Mode-ро фаъол ё ғайрифаъол мекунад.",
+
+    updateScore:
+        "updateScore — холро дар саҳифаи тест ва саҳифаи асосӣ нав мекунад.",
+
+    updatePackages:
+        "updatePackages — ҳолати бастаҳои тестро нав мекунад.",
+
+    startPackage:
+        "startPackage — бастаи интихобшудаи тестҳоро оғоз мекунад.",
+
+    loadQuestion:
+        "loadQuestion — саволи ҷорӣ ва вариантҳои ҷавобро нишон медиҳад.",
+
+    speakPage:
+        "speakPage — матни саҳифаи фаъолро бо овоз мехонад.",
+
+    speakLastAI:
+        "speakLastAI — ҷавоби охирини TAJ AI-ро бо овоз мехонад.",
+
+    addAIMessage:
+        "addAIMessage — паёми корбар ё TAJ AI-ро ба чат илова мекунад.",
+
+    sendTAJAIMessage:
+        "sendTAJAIMessage — паёми корбарро гирифта, ҷавоби офлайн медиҳад."
+};
+
+
+/* =========================================================
+   21. ҶАВОБ ДОДАН БА ТЕГҲОИ HTML
+   ========================================================= */
+
+function getHTMLTagAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    for (const tag in htmlTags) {
+
+        if (
+            q.includes("<" + tag + ">") ||
+            q.includes(" " + tag + " ") ||
+            q.includes("тег " + tag) ||
+            q.includes("tag " + tag) ||
+            q === tag
+        ) {
+
+            return htmlTags[tag];
+        }
+    }
+
+    if (
+        q.includes("тегҳои html") ||
+        q.includes("тегхо") ||
+        q.includes("html тег")
+    ) {
+
+        return (
+            "📌 Тегҳои асосии HTML дар сайти ту:\n\n" +
+            Object.keys(htmlTags)
+                .map(function(tag) {
+                    return "<" + tag + ">";
+                })
+                .join(", ")
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   22. ТЕГҲОИ ВОҚЕИИ HTML-И САЙТ
+   ========================================================= */
+
+function getActualSiteTags() {
+
+    const elements =
+        document.querySelectorAll("*");
+
+    const tags = {};
+
+    elements.forEach(function(element) {
+const tag =
+            element.tagName.toLowerCase();
+
+        tags[tag] =
+            (tags[tag] || 0) + 1;
+    });
+
+    return tags;
+}
+
+
+/* =========================================================
+   23. CSS
+   ========================================================= */
+
+function getCSSAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    for (const property in cssKnowledge) {
+
+        if (q.includes(property)) {
+
+            return cssKnowledge[property];
+        }
+    }
+
+    if (
+        q.includes("css чист") ||
+        q.includes("css барои чӣ") ||
+        q.includes("css барои чи")
+    ) {
+
+        return (
+            "🎨 CSS — Cascading Style Sheets мебошад. " +
+            "Он барои зебо кардан ва тарҳрезии вебсаҳифа истифода мешавад."
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   24. JAVASCRIPT
+   ========================================================= */
+
+function getJavaScriptAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    for (const item in jsKnowledge) {
+
+        if (q.includes(item.toLowerCase())) {
+
+            return jsKnowledge[item];
+        }
+    }
+
+    if (
+        q.includes("javascript чист") ||
+        q.includes("ҷаваскрипт чист") ||
+        q.includes("java script чист")
+    ) {
+
+        return (
+            "⚡ JavaScript — забони барномасозӣ мебошад. " +
+            "Дар сайти ту он барои тестҳо, тугмаҳо, холҳо, луғат, " +
+            "Dark Mode ва TAJ AI истифода мешавад."
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   25. ФУНКСИЯҲОИ САЙТ
+   ========================================================= */
+
+function getFunctionAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    for (const name in siteFunctions) {
+
+        if (q.includes(name.toLowerCase())) {
+
+            return (
+                "⚙️ " +
+                name +
+                "()\n\n" +
+                siteFunctions[name]
+            );
+        }
+    }
+
+    if (
+        q.includes("функсияҳои сайт") ||
+        q.includes("функсияхои сайт") ||
+        q.includes("чӣ функсия дорад") ||
+        q.includes("чи функция дорад")
+    ) {
+
+        return (
+            "⚙️ Функсияҳои асосии script.js:\n\n" +
+            Object.keys(siteFunctions)
+                .map(function(name) {
+                    return "• " + name + "()";
+                })
+                .join("\n")
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   26. МАЪЛУМОТ ДАР БОРАИ САЙТ
+   ========================================================= */
+
+function analyzeSite() {
+
+    const tags =
+        getActualSiteTags();
+
+    const tagList =
+        Object.keys(tags)
+            .map(function(tag) {
+                return "<" + tag + ">";
+            })
+            .join(", ");
+
+    return (
+        "🔬 Маълумоти сайти ту:\n\n" +
+
+        "📌 Ном: Илм — Фурӯғи маърифат\n" +
+
+        "🧠 Тестҳо: " +
+        questions.length +
+        "\n" +
+
+        "📖 Луғат: " +
+        dictionary.length +
+        " калима\n" +
+
+        "📦 Бастаҳо: 3\n" +
+
+        "⭐ Ҷавоби дуруст: 10 хол\n" +
+
+        "🤖 TAJ AI: офлайн\n" +
+
+        "💻 Технологияҳо: HTML + CSS + JavaScript\n\n" +
+
+        "🏷 Тегҳои воқеии HTML дар саҳифа:\n" +
+        tagList
+    );
+}
+
+
+/* =========================================================
+   27. ТЕСТҲО
+   ========================================================= */
+
+function getTestAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    if (
+        q.includes("чанд тест") ||
+        q.includes("тест чанд") ||
+        q.includes("30 тест")
+    ) {
+
+        return (
+            "🧠 Дар TAJ AI-и ту " +
+            questions.length +
+            " тест мавҷуд аст.\n\n" +
+            "📦 Бастаи 1: тестҳои 1–10\n" +
+            "📦 Бастаи 2: тестҳои 11–20\n" +
+            "📦 Бастаи 3: тестҳои 21–30\n\n" +
+            "⭐ Барои ҳар ҷавоби дуруст 10 хол дода мешавад."
+        );
+    }
+
+    const match =
+        q.match(/тест\s*(\d+)/);
+
+    if (match) {
+const number =
+            Number(match[1]);
+
+        if (
+            number >= 1 &&
+            number <= questions.length
+        ) {
+
+            const item =
+                questions[number - 1];
+
+            return (
+                "🧠 Тести " +
+                number +
+                ":\n\n" +
+                item.q +
+                "\n\n" +
+                item.a
+                    .map(function(answer, i) {
+                        return (
+                            (i + 1) +
+                            ". " +
+                            answer
+                        );
+                    })
+                    .join("\n")
+            );
+        }
+    }
+
+    if (
+        q.includes("хол") ||
+        q.includes("балл")
+    ) {
+
+        return (
+            "⭐ Холи умумии ту ҳоло: " +
+            totalScore +
+            "\n\n" +
+            "Барои ҳар ҷавоби дуруст 10 хол мегирӣ."
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   28. ЛУҒАТ — ҶУСТУҶӮ АЗ TAJ AI
+   ========================================================= */
+
+function getDictionaryAnswer(text) {
+
+    const q =
+        text.toLowerCase().trim();
+
+    if (
+        q.includes("чанд луғат") ||
+        q.includes("луғат чанд") ||
+        q.includes("50 калима")
+    ) {
+
+        return (
+            "📖 Дар луғати TAJ AI " +
+            dictionary.length +
+            " калимаи English — Тоҷикӣ мавҷуд аст."
+        );
+    }
+
+    for (const item of dictionary) {
+
+        const english =
+            item[0].toLowerCase();
+
+        const tajik =
+            item[1].toLowerCase();
+
+        if (
+            q.includes(english) ||
+            q.includes(tajik)
+        ) {
+
+            return (
+                "📖 " +
+                item[0] +
+                " = " +
+                item[1]
+            );
+        }
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   29. ҶАВОБҲОИ УМУМӢ
+   ========================================================= */
+
+function getGeneralAnswer(text) {
+
+    const q = text.toLowerCase();
+
+    if (
+        q.includes("салом") ||
+        q.includes("ассалом") ||
+        q.includes("салом алейкум")
+    ) {
+
+        return (
+            "👋 Салом! Ман TAJ AI ҳастам.\n\n" +
+            "Ман офлайн кор мекунам ва метавонам " +
+            "дар бораи HTML, CSS, JavaScript, " +
+            "тестҳо, луғат ва функсияҳои ҳамин сайт маълумот диҳам."
+        );
+    }
+
+    if (
+        q.includes("ту кистӣ") ||
+        q.includes("ту кисти") ||
+        q.includes("ки ҳастӣ") ||
+        q.includes("ки хасти")
+    ) {
+
+        return (
+            "🤖 Ман TAJ AI ҳастам — ёвари офлайнӣ " +
+            "дар дохили сайти «Илм — Фурӯғи маърифат».\n\n" +
+            "Ман бе сервер аз донишномаи дохилии JavaScript истифода мебарам."
+        );
+    }
+
+    if (
+        q.includes("html чист") ||
+        q.includes("html барои чӣ") ||
+        q.includes("html барои чи")
+    ) {
+
+        return (
+            "💻 HTML — HyperText Markup Language мебошад.\n\n" +
+            "HTML сохтори вебсаҳифаро месозад."
+        );
+    }
+
+    if (
+        q.includes("компютер чист") ||
+        q.includes("компютер")
+    ) {
+
+        return (
+            "🖥 Компютер — дастгоҳест, ки маълумотро қабул, " +
+            "коркард, нигоҳдорӣ ва натиҷаро пешниҳод мекунад."
+        );
+    }
+
+    if (
+        q.includes("интернет чист") ||
+        q.includes("интернет")
+    ) {
+
+        return (
+            "🌐 Интернет — шабакаи ҷаҳонии компютерҳо мебошад, " +
+            "ки дастгоҳҳоро бо ҳам пайваст мекунад."
+        );
+    }
+
+    if (
+        q.includes("python чист") ||
+        q.includes("python")
+    ) {
+
+        return (
+            "🐍 Python — забони барномасозӣ мебошад."
+        );
+    }
+
+    if (
+        q.includes("алгоритм чист") ||
+        q.includes("алгоритм")
+    ) {
+
+        return (
+            "🧠 Алгоритм — маҷмӯи қадамҳои пайдарпай " +
+            "барои ҳалли масъала мебошад."
+        );
+    }
+if (
+        q.includes("server чист") ||
+        q.includes("сервер чист")
+    ) {
+
+        return (
+            "🖥 Сервер — компютер ё системаест, ки " +
+            "хизмат ё маълумотро ба дигар дастгоҳҳо пешниҳод мекунад.\n\n" +
+            "TAJ AI-и ҳозираи ту барои ҷавобҳои дохили донишнома сервер талаб намекунад."
+        );
+    }
+
+    if (
+        q.includes("localstorage") ||
+        q.includes("local storage")
+    ) {
+
+        return (
+            "💾 localStorage — имконияти браузер барои нигоҳ доштани " +
+            "маълумот мебошад. Дар сайти ту он барои нигоҳ доштани хол " +
+            "ва бастаҳои кушодшуда истифода мешавад."
+        );
+    }
+
+    if (
+        q.includes("офлайн") ||
+        q.includes("offline")
+    ) {
+
+        return (
+            "📴 Бале. TAJ AI-и ин код офлайн кор мекунад.\n\n" +
+            "Барои ҷавобҳои дохилии худ ба интернет ё сервер пайваст намешавад."
+        );
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   30. СИСТЕМАИ АСОСИИ TAJ AI
+   ========================================================= */
+
+function getTAJAIAnswer(text) {
+
+    if (!text || !text.trim()) {
+
+        return "❓ Саволатро навис.";
+    }
+
+    const q =
+        text.toLowerCase().trim();
+
+    let answer;
+
+    answer = getHTMLTagAnswer(q);
+    if (answer) return answer;
+
+    answer = getCSSAnswer(q);
+    if (answer) return answer;
+
+    answer = getJavaScriptAnswer(q);
+    if (answer) return answer;
+
+    answer = getFunctionAnswer(q);
+    if (answer) return answer;
+
+    answer = getTestAnswer(q);
+    if (answer) return answer;
+
+    answer = getDictionaryAnswer(q);
+    if (answer) return answer;
+
+    if (
+        q.includes("сайтро") ||
+        q.includes("сайт") ||
+        q.includes("сохтори сайт") ||
+        q.includes("сайти ман")
+    ) {
+
+        return analyzeSite();
+    }
+
+    answer = getGeneralAnswer(q);
+    if (answer) return answer;
+
+    return (
+        "🤖 Ман ин саволро ҳоло дар донишномаи офлайнии худ надорам.\n\n" +
+        "Ман метавонам ба саволҳо дар бораи:\n" +
+        "• HTML\n" +
+        "• CSS\n" +
+        "• JavaScript\n" +
+        "• тегҳо\n" +
+        "• функсияҳои сайт\n" +
+        "• 30 тест\n" +
+        "• луғат\n" +
+        "• холҳо\n" +
+        "• TAJ AI\n" +
+        "ҷавоб диҳам."
+    );
+}
+
+
+/* =========================================================
+   31. ИЛОВА КАРДАНИ ПАЁМ БА ЧАТ
+   ========================================================= */
+
+function addAIMessage(text, type) {
+
+    const chat =
+        document.getElementById("chatMessages");
+
+    if (!chat) return;
+
+    const div =
+        document.createElement("div");
+
+    if (type === "user") {
+
+        div.className =
+            "userMessage";
+
+        div.textContent =
+            "👤 " + text;
+
+    } else {
+
+        div.className =
+            "aiMessage";
+
+        div.textContent =
+            "🤖 " + text;
+    }
+
+    chat.appendChild(div);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+}
+
+
+/* =========================================================
+   32. ФИРИСТОДАНИ ПАЁМИ TAJ AI
+   ========================================================= */
+
+
+function sendTAJAIMessage(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    const input = document.getElementById("tajAiInput");
+    if (!input) return;
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    addAIMessage(text, "user");
+    input.value = "";
+
+    // GitHub Pages is static hosting; use the built-in offline knowledge base.
+    lastAIAnswer = getTAJAIAnswer(text);
+    addAIMessage(lastAIAnswer, "ai");
+}
+
+
+/* =========================================================
+   33. ОМОДА КАРДАНИ TAJ AI
+   ========================================================= */
+
+function setupTAJAI() {
+
+    const form =
+        document.getElementById("tajAiForm");
+
+    const input =
+        document.getElementById("tajAiInput");
+
+    if (form) {
+form.addEventListener(
+            "submit",
+            sendTAJAIMessage
+        );
+    }
+
+    if (input) {
+
+        input.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ) {
+
+                    event.preventDefault();
+
+                    if (form) {
+                        form.requestSubmit();
+                    }
+                }
+            }
+        );
+    }
+}
+
+
+/* =========================================================
+   34. ФУНКСИЯҲОРО БАРОИ HTML ГЛОБАЛӢ МЕКУНЕМ
+   ========================================================= */
+
+window.showPage = showPage;
+window.startPackage = startPackage;
+window.nextQuestion = nextQuestion;
+window.toggleDark = toggleDark;
+window.speakPage = speakPage;
+window.speakLastAI = speakLastAI;
+window.searchDictionary = searchDictionary;
+window.sendTAJAIMessage = sendTAJAIMessage;
+window.checkAnswer = checkAnswer;
+
+
+/* =========================================================
+   35. ОМОДА ШУДАНИ САЙТ
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        /* Санҷиши аккаунти маҳаллӣ */
+        let savedUser = null;
+        try { savedUser = JSON.parse(localStorage.getItem('ilmCurrentUser') || 'null'); } catch (_) {}
+        if (savedUser) showAuthenticatedSite();
+        else setAuthMode('register');
+
+        /* Dark Mode */
+        if (
+            localStorage.getItem("tajDarkMode") === "1"
+        ) {
+
+            document.body.classList.add("dark");
+        }
+
+        /* Хол */
+        updateScore();
+
+        /* Бастаҳо */
+        updatePackages();
+
+        /* Луғат */
+        loadDictionary();
+
+        /* Ҷустуҷӯ */
+        const search =
+            document.getElementById("searchWord");
+
+        if (search) {
+
+            search.addEventListener(
+                "input",
+                searchDictionary
+            );
+        }
+
+        /* TAJ AI */
+        setupTAJAI();
+    }
+);
+
+/* =========================================================
+   Пешрафти бозигар: XP, ҷавоҳир, сатҳ ва нишонаҳо
+   ========================================================= */
+function currentGameKey() {
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('ilmCurrentUser') || 'null'); } catch (_) {}
+  return 'ilmGameProgress_' + (user && user.email ? user.email : 'guest');
+}
+function readGameProgress() {
+  try {
+    return Object.assign({xp:0,gems:0,correct:0,level:1,badges:[]},
+      JSON.parse(localStorage.getItem(currentGameKey()) || '{}'));
+  } catch (_) { return {xp:0,gems:0,correct:0,level:1,badges:[]}; }
+}
+function saveGameProgress(data) { localStorage.setItem(currentGameKey(), JSON.stringify(data)); }
+function awardGameProgress(points) {
+  const p = readGameProgress();
+  p.xp += points;
+  p.gems += 1;
+  p.correct += 1;
+  p.level = Math.floor(p.xp / 100) + 1;
+  const badgeRules = [
+    [1,'🌟','Аввалин қадам'],[5,'🔥','5 ҷавоби дуруст'],
+    [10,'🎯','10 ҷавоби дуруст'],[25,'🏅','25 ҷавоби дуруст'],
+    [50,'👑','Устоди дониш']
+  ];
+  badgeRules.forEach(rule => {
+    if (p.correct >= rule[0] && !p.badges.includes(rule[1])) p.badges.push(rule[1]);
+  });
+  saveGameProgress(p);
+  renderGameProfile();
+}
+function renderGameProfile() {
+  const p = readGameProgress();
+  const user = (() => { try { return JSON.parse(localStorage.getItem('ilmCurrentUser') || 'null'); } catch (_) { return null; } })();
+  const name = document.getElementById('playerName');
+  if (name) name.textContent = '🎮 ' + (user && user.name ? user.name : 'Шогирд');
+  const rank = document.getElementById('playerRank');
+  const rankBadge = document.getElementById('rankBadge');
+  const titles = ['Навомӯз','Ҷӯяндаи дониш','Донишомӯз','Мутахассис','Устоди дониш'];
+  const icons = ['🌱','📘','🚀','🧠','👑'];
+  const tier = Math.min(titles.length - 1, Math.floor((p.level - 1) / 3));
+  if (rank) rank.textContent = titles[tier] + ' • Сатҳи ' + p.level;
+  if (rankBadge) rankBadge.textContent = icons[tier];
+  [['xpValue',p.xp],['gemValue',p.gems],['levelValue',p.level]].forEach(pair => {
+    const el = document.getElementById(pair[0]); if (el) el.textContent = pair[1];
+  });
+  const bar = document.getElementById('xpBar');
+  const caption = document.getElementById('xpCaption');
+  const within = p.xp % 100;
+  if (bar) bar.style.width = within + '%';
+  if (caption) caption.textContent = (100 - within) + ' XP то сатҳи нав • Барои ҳар ҷавоби дуруст +10 XP ва +1 💎';
+  const list = document.getElementById('achievementList');
+  if (list) list.innerHTML = p.badges.length
+    ? p.badges.map(b => '<span>' + b + '</span>').join('')
+    : '<span>🔒 Аввалин қадам — ба саволи аввал дуруст ҷавоб деҳ</span>';
+}
+
+
+document.addEventListener('DOMContentLoaded', function(){ renderGameProfile(); });
+</script>
+
+</body>
+</html>
